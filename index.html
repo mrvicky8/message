@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sorry Baby ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(-45deg,#ff758c,#ff7eb3,#ffb199,#ffd3a5);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+
+min-height:100vh;
+overflow-x:hidden;
+overflow-y:auto;
+
+padding:30px 15px;
+
+}
+
+@keyframes bgMove{
+
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+
+}
+
+.page{
+
+position:absolute;
+width:100%;
+height:105%;
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+visibility:hidden;
+transition:1s;
+
+}
+
+.page.active{
+
+opacity:1;
+visibility:visible;
+
+}
+
+.card{
+
+width:92%;
+max-width:400px;
+padding:30px;
+text-align:center;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(12px);
+
+border-radius:25px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+
+color:white;
+
+animation:zoom .8s;
+
+}
+
+@keyframes zoom{
+
+from{
+
+transform:scale(.8);
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+opacity:1;
+
+}
+
+}
+
+h1{
+
+font-size:32px;
+
+margin-bottom:15px;
+
+animation:beat 1s infinite;
+
+}
+
+@keyframes beat{
+
+0%,100%{
+
+transform:scale(1);
+
+}
+
+50%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+.photo{
+
+width:90%;
+height:250px;
+
+object-fit:cover;
+
+border-radius:18px;
+
+border:5px solid white;
+
+margin:20px 0;
+
+box-shadow:0 8px 20px rgba(0,0,0,.25);
+
+transition:.5s;
+
+}
+
+.photo:hover{
+
+transform:scale(1.03);
+
+}
+
+p{
+
+font-size:18px;
+
+line-height:1.8;
+
+margin-bottom:25px;
+
+}
+
+button{
+
+padding:14px 32px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:18px;
+
+font-weight:600;
+
+transition:.3s;
+
+margin:5px;
+
+}
+
+.next{
+
+background:white;
+
+color:#ff3d7f;
+
+}
+
+.prev{
+
+background:white;
+
+color:#ff3d7f;
+
+}
+
+#yesBtn{
+
+background:white;
+
+color:#ff3d7f;
+
+width:220px;
+
+}
+
+#noBtn{
+
+background:white;
+
+color:#ff3d7f;
+
+width:80px;
+
+font-size:14px;
+
+padding:10px;
+
+position:relative;
+
+transition:.3s;
+
+}
+
+#please{
+
+display:none;
+
+font-size:24px;
+
+font-weight:bold;
+
+margin-top:25px;
+
+animation:fade .8s;
+
+}
+
+#success{
+
+display:none;
+
+font-size:26px;
+
+font-weight:bold;
+
+margin-top:25px;
+
+animation:fade .8s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-30px;
+
+font-size:25px;
+
+animation:float linear forwards;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-120vh) rotate(360deg);
+
+opacity:0;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.card{
+
+padding:20px;
+
+}
+
+.photo{
+
+height:220px;
+
+}
+
+h1{
+
+font-size:30px;
+
+}
+
+p{
+
+font-size:16px;
+
+}
+
+button{
+
+font-size:16px;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+    <!-- ================= PAGE 1 ================= -->
+
+<div class="page active" id="page1">
+
+<div class="card">
+
+<h1>Sorry Baby ❤️</h1>
+
+<img src="image1.jpeg" class="photo">
+
+<p>
+
+I know I messed up... and I'm really sorry yaar , i missing you soo muchh...
+I'll be more careful with my words and actions. I never want to hurt you. You mean so much to me, and your happiness truly matters.
+</p>
+
+<button class="next" onclick="nextPage(2)">
+Next ➜
+</button>
+
+</div>
+
+</div>
+
+
+<!-- ================= PAGE 2 ================= -->
+
+<div class="page" id="page2">
+
+<div class="card">
+
+<h1>Sorry Baby ❤️</h1>
+
+<img src="img 3.jpeg" class="photo">
+
+<p>
+
+I promise I'll always make you feel loved, respected, and truly special.
+Your feelings mean everything to me, and I'll always care for them with all my heart
+
+❤️
+
+</p>
+
+<button class="prev" onclick="nextPage(1)">
+⬅ Previous
+</button>
+
+<button class="next" onclick="nextPage(3)">
+Next ➜
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- ================= PAGE 3 ================= -->
+
+<div class="page" id="page3">
+
+<div class="card">
+
+<h1>Sorry Baby ❤️</h1>
+
+<img src="imggg.png" class="photo">
+
+<p>
+
+I'm really sorry, my baby. I accidentally upset the most precious and adorable person in my life you❤️ 🥹
+
+Please forgive me if I hurt you. I promise it was never my intention. You are special to me and I would never want to do anything that makes you feel hurt , I'm truly sorry. I hope you can forgive me and make things right, i love you ❤️🥺💕
+
+❤️🥺❤️
+
+</p>
+
+<button id="yesBtn" onclick="forgive()">
+
+❤️ Forgive Me ❤️
+
+</button>
+
+<br><br>
+
+<button id="noBtn" onclick="moveNo()">
+
+No 😒
+
+</button>
+
+<div id="please">
+
+🥺 Please Forgive Me Baby ❤️
+
+</div>
+
+<div id="success">
+
+❤️ Thank You Baby ❤️
+
+<br><br>
+
+I Love You Forever 🥹💖
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+// ======================
+// PAGE NAVIGATION
+// ======================
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(function(p){
+p.classList.remove("active");
+});
+
+document.getElementById("page"+page).classList.add("active");
+
+}
+
+
+
+// ======================
+// FLOATING HEARTS
+// ======================
+
+const hearts=["❤️","💕","💖","💗","💘"];
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(function(){
+
+heart.remove();
+
+},9000);
+
+}
+
+setInterval(createHeart,350);
+
+
+
+// ======================
+// FORGIVE BUTTON
+// ======================
+
+function forgive(){
+
+document.getElementById("success").style.display="block";
+
+confetti({
+
+particleCount:300,
+
+spread:180,
+
+origin:{y:.6}
+
+});
+
+
+
+// Confetti Rain
+
+let rain=setInterval(function(){
+
+confetti({
+
+particleCount:8,
+
+spread:100,
+
+origin:{
+
+x:Math.random(),
+
+y:Math.random()-0.2
+
+}
+
+});
+
+},250);
+
+
+
+setTimeout(function(){
+
+clearInterval(rain);
+
+},6000);
+
+}
+
+
+
+// ======================
+// NO BUTTON
+// ======================
+
+let noClicks=0;
+
+const texts=[
+
+"No 😒",
+
+"Really? 🥺",
+
+"Think Again 😭",
+
+"Please ❤️",
+
+"Come On 🥹",
+
+"Baby Please 💕",
+
+"One Chance ❤️",
+
+"Don't Leave 😭",
+
+"Pretty Please 🥺",
+
+"Last Chance 😢"
+
+];
+
+
+
+function moveNo(){
+
+noClicks++;
+
+const no=document.getElementById("noBtn");
+
+const yes=document.getElementById("yesBtn");
+
+
+
+// Random movement
+
+let x=(Math.random()*260)-130;
+
+let y=(Math.random()*120)-60;
+
+
+
+no.style.transform=
+
+`translate(${x}px,${y}px) scale(${1-noClicks*0.08})`;
+
+
+
+// Change Text
+
+if(noClicks<=texts.length){
+
+no.innerHTML=texts[noClicks-1];
+
+}
+
+
+
+// Make Smaller
+
+no.style.fontSize=(14-noClicks)+"px";
+
+no.style.padding=(10-noClicks*0.6)+"px";
+
+
+
+// Make Yes Bigger
+
+yes.style.transform=`scale(${1+noClicks*0.06})`;
+
+
+
+// Change Yes Color
+
+yes.style.background="#ff2d75";
+
+yes.style.color="white";
+
+
+
+// Glow Effect
+
+yes.style.boxShadow="0 0 25px #ff2d75";
+
+
+
+// After 10 Clicks
+
+if(noClicks>=10){
+
+no.style.display="none";
+
+document.getElementById("please").style.display="block";
+
+yes.style.transform="scale(1.35)";
+
+}
+
+}
+
+
+
+// ======================
+// HEARTBEAT
+// ======================
+
+setInterval(function(){
+
+document.querySelectorAll("h1").forEach(function(h){
+
+h.animate([
+
+{transform:"scale(1)"},
+
+{transform:"scale(1.08)"},
+
+{transform:"scale(1)"}
+
+],{
+
+duration:900
+
+});
+
+});
+
+},1200);
+
+
+
+// ======================
+// PHOTO ZOOM
+// ======================
+
+document.querySelectorAll(".photo").forEach(function(img){
+
+img.addEventListener("mouseenter",function(){
+
+this.style.transform="scale(1.03)";
+
+});
+
+
+
+img.addEventListener("mouseleave",function(){
+
+this.style.transform="scale(1)";
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
